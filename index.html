@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Te quiero - Sorpresa Navideña</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- Tarjeta inicial -->
+    <div class="card" id="intro-section">
+        <img src="ADE - 1 (1).png" alt="">
+        <h1>Te quiero, quiero mostrarte algo</h1>
+        <p>Preparé este pequeño detalle especial para ti en esta Navidad espero y te guste jejeje.</p>
+        <button class="btn" onclick="showVideo()">Ver</button>
+    </div>
+
+    <!-- Contenedor del video a pantalla completa -->
+    <div id="video-container">
+        <button class="btn-back" onclick="goBack()">← Volver</button>
+        <div class="video-wrapper" id="player-wrapper"></div>
+
+        <!-- Tarjeta inferior que aparece una sola vez y desaparece -->
+        <aside class="lower-third-card" id="creator-card" aria-label="Créditos del video">
+            <span class="lower-label">Video de</span>
+            <strong class="lower-name">ENEFORZA</strong>
+        </aside>
+    </div>
+
+    <!-- Pie de copyright -->
+    <footer class="site-footer">
+        &copy; 2026 A.D.E.Corporation. Todos los derechos reservados.
+    </footer>
+
+    <script>
+        // Nombre o ruta del archivo de video en el repositorio de GitHub
+        const videoUrl = 'cris.mp4';
+
+        // Crear efecto de nieve
+        function createSnow() {
+            const snowCount = 40;
+            for (let i = 0; i < snowCount; i++) {
+                const flake = document.createElement('div');
+                flake.classList.add('snowflake');
+                flake.textContent = '❄';
+                flake.style.left = Math.random() * 100 + 'vw';
+                flake.style.fontSize = (Math.random() * 15 + 10) + 'px';
+                flake.style.opacity = Math.random() * 0.7 + 0.3;
+                flake.style.animationDuration = (Math.random() * 5 + 5) + 's';
+                flake.style.animationDelay = Math.random() * 5 + 's';
+                document.body.appendChild(flake);
+            }
+        }
+
+        function triggerCreatorCardOnce() {
+            const card = document.getElementById('creator-card');
+            card.classList.remove('is-playing');
+            // Reinicia el ciclo para que aparezca una sola vez cada vez que se abre el video
+            void card.offsetWidth;
+            card.classList.add('is-playing');
+        }
+
+        function showVideo() {
+            document.getElementById('intro-section').style.display = 'none';
+            document.getElementById('video-container').style.display = 'block';
+
+            const wrapper = document.getElementById('player-wrapper');
+            wrapper.innerHTML = `
+                <video controls autoplay playsinline>
+                    <source src="${videoUrl}" type="video/mp4">
+                    Tu navegador no soporta este formato de video.
+                </video>
+            `;
+
+            triggerCreatorCardOnce();
+        }
+
+        function goBack() {
+            const card = document.getElementById('creator-card');
+            card.classList.remove('is-playing');
+            document.getElementById('player-wrapper').innerHTML = '';
+            document.getElementById('video-container').style.display = 'none';
+            document.getElementById('intro-section').style.display = 'block';
+        }
+
+        // Iniciar la nieve
+        createSnow();
+    </script>
+</body>
+</html>

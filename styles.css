@@ -1,0 +1,227 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    color: #fff;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    position: relative;
+}
+
+/* Animación de nieve */
+.snowflake {
+    position: fixed;
+    top: -10px;
+    color: #fff;
+    user-select: none;
+    z-index: 1;
+    pointer-events: none;
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(105vh);
+    }
+}
+
+/* Tarjeta inicial */
+/* Tarjeta inicial con sombra animada rojo y verde navideño */
+.card {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 40px;
+    padding: 40px 30px;
+    text-align: center;
+    max-width: 600px;
+    width: 90%;
+    z-index: 10;
+    animation: christmasGlow 4s ease-in-out infinite alternate;
+    transition: all 0.5s ease;
+}
+
+@keyframes christmasGlow {
+    0% {
+        box-shadow:
+            0 0 22px rgba(255, 0, 0, 0.65),
+            0 0 42px rgba(39, 174, 96, 0.35),
+            0 15px 35px rgba(0, 0, 0, 0.5);
+    }
+    50% {
+        box-shadow:
+            0 0 28px rgba(39, 174, 96, 0.7),
+            0 0 48px rgba(231, 76, 60, 0.35),
+            0 15px 35px rgba(0, 0, 0, 0.5);
+    }
+    100% {
+        box-shadow:
+            0 0 24px rgba(214, 48, 49, 0.7),
+            0 0 45px rgba(46, 204, 113, 0.45),
+            0 15px 35px rgba(0, 0, 0, 0.5);
+    }
+}
+
+.icon {
+    font-size: 3rem;
+    margin-bottom: 15px;
+}
+
+h1 {
+    font-size: 2rem;
+    margin-bottom: 15px;
+    color: #ffdf6c;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
+}
+
+p {
+    font-size: 1.2rem;
+    margin-bottom: 30px;
+    color: #f0f0f0;
+}
+
+.btn {
+    background: linear-gradient(45deg, #450680, #800acf);
+    color: white;
+    border: none;
+    padding: 15px 40px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(50, 4, 104, 0.4);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 20px rgba(80, 4, 143, 0.6);
+}
+
+/* Video a pantalla completa */
+#video-container {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: #000;
+    z-index: 100;
+}
+
+.video-wrapper {
+    width: 100%;
+    height: 100%;
+}
+
+.video-wrapper iframe,
+.video-wrapper video {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    object-fit: cover;
+}
+
+/* Botón volver flotando sobre el video */
+.btn-back {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    z-index: 110;
+    background: rgba(0, 0, 0, 0.55);
+    color: white;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    padding: 10px 20px;
+    border-radius: 50px;
+    font-size: 1rem;
+    cursor: pointer;
+    backdrop-filter: blur(5px);
+    transition: background 0.2s;
+}
+
+.btn-back:hover {
+    background: rgba(0, 0, 0, 0.8);
+}
+
+/* Tarjeta inferior que aparece una sola vez y desaparece */
+.lower-third-card {
+    position: fixed;
+    bottom: 42px;
+    left: 24px;
+    z-index: 115;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 12px 20px;
+    border-left: 4px solid #ffdf6c;
+    border-radius: 0 12px 12px 0;
+    background: rgba(15, 32, 39, 0.85);
+    backdrop-filter: blur(8px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+    transform: translateX(-140%);
+    opacity: 0;
+    pointer-events: none;
+}
+
+.lower-third-card.is-playing {
+    animation: showOnceAndHide 5.5s cubic-bezier(0.22, 1, 0.36, 1) 1 forwards;
+}
+
+.lower-label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #d0d7de;
+}
+
+.lower-name {
+    font-size: 1.15rem;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    color: #ffdf6c;
+}
+
+@keyframes showOnceAndHide {
+    0% {
+        transform: translateX(-140%);
+        opacity: 0;
+    }
+    15% {
+        transform: translateX(0);
+        opacity: 1;
+    }
+    78% {
+        transform: translateX(0);
+        opacity: 1;
+    }
+    100% {
+        transform: translateX(-140%);
+        opacity: 0;
+    }
+}
+
+/* Pie de copyright */
+.site-footer {
+    position: fixed;
+    bottom: 8px;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.75);
+    z-index: 120;
+    pointer-events: none;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
+}
+img{
+    width: 300px;
+}
